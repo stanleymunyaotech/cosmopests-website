@@ -1,0 +1,1288 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="description" content="Request a service quotation from CosmoPests (K) Ltd. Tell us about your property and pest control, fumigation, disinfection or cleaning requirements.">
+
+  <meta name="theme-color" content="#10472f">
+
+  <title>Request a Quotation | CosmoPests (K) Ltd</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    /* =========================================
+       REQUEST QUOTE PAGE
+    ========================================= */
+
+    .quote-hero {
+      position: relative;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(9, 43, 29, .94), rgba(16, 71, 47, .78)),
+        url("https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1800&q=85")
+        center/cover no-repeat;
+      color: #fff;
+    }
+
+    .quote-hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-top: 75px;
+      padding-bottom: 75px;
+    }
+
+    .quote-breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 23px;
+      color: rgba(255,255,255,.72);
+      font-size: .82rem;
+    }
+
+    .quote-breadcrumb a {
+      color: #d3efae;
+      text-decoration: none;
+    }
+
+    .quote-breadcrumb a:hover {
+      color: #fff;
+    }
+
+    .quote-hero h1 {
+      max-width: 760px;
+      margin: 0 0 18px;
+      font-family: var(--display);
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -1.8px;
+    }
+
+    .quote-hero p {
+      max-width: 620px;
+      margin: 0;
+      color: rgba(255,255,255,.82);
+      font-size: 1rem;
+      line-height: 1.8;
+    }
+
+    .quote-page {
+      padding: 85px 0 100px;
+      background: var(--cream);
+    }
+
+    .quote-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.7fr) minmax(280px, .8fr);
+      gap: 35px;
+      align-items: start;
+    }
+
+    .quote-form-card {
+      padding: 42px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 15px 45px rgba(13, 53, 39, .055);
+    }
+
+    .quote-form-heading {
+      margin-bottom: 32px;
+    }
+
+    .quote-eyebrow {
+      display: inline-block;
+      margin-bottom: 12px;
+      color: var(--forest);
+      font-family: var(--display);
+      font-size: .75rem;
+      font-weight: 800;
+      letter-spacing: 1.7px;
+      text-transform: uppercase;
+    }
+
+    .quote-form-heading h2 {
+      margin: 0 0 12px;
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: clamp(1.7rem, 3vw, 2.25rem);
+      line-height: 1.25;
+    }
+
+    .quote-form-heading p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .92rem;
+      line-height: 1.75;
+    }
+
+    .quote-section {
+      padding: 27px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .quote-section:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .quote-section-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 23px;
+    }
+
+    .quote-section-number {
+      width: 35px;
+      height: 35px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: #eaf4e7;
+      color: var(--forest);
+      font-family: var(--display);
+      font-size: .82rem;
+      font-weight: 800;
+    }
+
+    .quote-section-title h3 {
+      margin: 0;
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .quote-section-title p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: .79rem;
+    }
+
+    .quote-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .quote-field {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quote-field.full-width {
+      grid-column: 1 / -1;
+    }
+
+    .quote-field label {
+      color: var(--ink);
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .quote-field label span {
+      color: #89968e;
+      font-weight: 400;
+    }
+
+    .quote-field input,
+    .quote-field select,
+    .quote-field textarea {
+      width: 100%;
+      min-height: 49px;
+      padding: 12px 14px;
+      border: 1px solid #dce5dd;
+      border-radius: 6px;
+      outline: none;
+      background: #fff;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: .87rem;
+      transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+    .quote-field textarea {
+      min-height: 125px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .quote-field input:focus,
+    .quote-field select:focus,
+    .quote-field textarea:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(32, 166, 90, .11);
+    }
+
+    .quote-field input::placeholder,
+    .quote-field textarea::placeholder {
+      color: #a0aaa3;
+    }
+
+    .quote-field small {
+      color: var(--muted);
+      font-size: .74rem;
+      line-height: 1.5;
+    }
+
+    .quote-submit-area {
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .quote-submit-button {
+      width: 100%;
+      min-height: 55px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      border: 0;
+      border-radius: 6px;
+      background: var(--forest);
+      color: #fff;
+      font-family: var(--display);
+      font-size: .9rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .quote-submit-button:hover {
+      background: var(--green);
+      transform: translateY(-2px);
+    }
+
+    .quote-submit-button span {
+      font-size: 1.1rem;
+    }
+
+    .quote-privacy-note {
+      margin: 15px 0 0;
+      color: var(--muted);
+      font-size: .76rem;
+      line-height: 1.7;
+      text-align: center;
+    }
+
+    .quote-feedback {
+      margin-top: 15px;
+      padding: 13px 15px;
+      display: none;
+      border-radius: 6px;
+      background: #eaf4e7;
+      color: var(--forest-deep);
+      font-size: .83rem;
+      line-height: 1.6;
+    }
+
+    .quote-feedback.is-visible {
+      display: block;
+    }
+
+    /* =========================================
+       SIDEBAR
+    ========================================= */
+
+    .quote-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .quote-info-card {
+      padding: 27px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+    }
+
+    .quote-info-card h3 {
+      margin: 0 0 15px;
+      color: var(--ink);
+      font-family: var(--display);
+      font-size: 1.1rem;
+      font-weight: 800;
+    }
+
+    .quote-info-card > p {
+      margin: 0;
+      color: var(--muted);
+      font-size: .85rem;
+      line-height: 1.8;
+    }
+
+    .quote-contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 17px;
+      margin-top: 22px;
+    }
+
+    .quote-contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .quote-contact-icon {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 7px;
+      background: #eaf4e7;
+      color: var(--forest);
+      font-size: 1rem;
+    }
+
+    .quote-contact-item div:last-child {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .quote-contact-item strong {
+      color: var(--ink);
+      font-size: .8rem;
+    }
+
+    .quote-contact-item a {
+      color: var(--forest);
+      font-size: .83rem;
+      font-weight: 600;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    .quote-contact-item a:hover {
+      text-decoration: underline;
+    }
+
+    .quote-process-card {
+      padding: 28px;
+      border-radius: 10px;
+      background: var(--forest-deep);
+      color: #fff;
+    }
+
+    .quote-process-card h3 {
+      margin: 0 0 21px;
+      font-family: var(--display);
+      font-size: 1.1rem;
+    }
+
+    .quote-process-step {
+      display: flex;
+      gap: 13px;
+      margin-bottom: 19px;
+    }
+
+    .quote-process-step:last-child {
+      margin-bottom: 0;
+    }
+
+    .quote-process-step > span {
+      width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      border-radius: 50%;
+      background: rgba(211,239,174,.16);
+      color: #d3efae;
+      font-size: .75rem;
+      font-weight: 800;
+    }
+
+    .quote-process-step strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: .81rem;
+    }
+
+    .quote-process-step p {
+      margin: 0;
+      color: rgba(255,255,255,.7);
+      font-size: .76rem;
+      line-height: 1.6;
+    }
+
+    .quote-whatsapp-card {
+      padding: 24px;
+      border: 1px solid #cfe4d2;
+      border-radius: 10px;
+      background: #eff8ed;
+    }
+
+    .quote-whatsapp-card h3 {
+      margin: 0 0 8px;
+      color: var(--forest-deep);
+      font-family: var(--display);
+      font-size: 1rem;
+    }
+
+    .quote-whatsapp-card p {
+      margin: 0 0 16px;
+      color: #536c5a;
+      font-size: .8rem;
+      line-height: 1.7;
+    }
+
+    .quote-whatsapp-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--forest);
+      font-size: .83rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .quote-whatsapp-link:hover {
+      text-decoration: underline;
+    }
+
+    /* =========================================
+       FINAL CTA
+    ========================================= */
+
+    .quote-bottom-cta {
+      padding: 70px 0;
+      background: #fff;
+    }
+
+    .quote-bottom-panel {
+      padding: 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      border-radius: 10px;
+      background: var(--forest-deep);
+      color: #fff;
+    }
+
+    .quote-bottom-panel h2 {
+      margin: 0 0 9px;
+      font-family: var(--display);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+    }
+
+    .quote-bottom-panel p {
+      margin: 0;
+      color: rgba(255,255,255,.75);
+      font-size: .88rem;
+      line-height: 1.7;
+    }
+
+    .quote-bottom-button {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 14px 21px;
+      border-radius: 6px;
+      background: #d3efae;
+      color: var(--forest-deep);
+      font-size: .83rem;
+      font-weight: 800;
+      text-decoration: none;
+      transition: background .2s ease;
+    }
+
+    .quote-bottom-button:hover {
+      background: #fff;
+    }
+
+    /* =========================================
+       RESPONSIVE
+    ========================================= */
+
+    @media (max-width: 900px) {
+      .quote-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .quote-sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .quote-process-card {
+        grid-row: span 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .quote-hero {
+        min-height: 290px;
+      }
+
+      .quote-hero-content {
+        padding-top: 55px;
+        padding-bottom: 55px;
+      }
+
+      .quote-hero h1 {
+        letter-spacing: -1px;
+      }
+
+      .quote-page {
+        padding: 55px 0 65px;
+      }
+
+      .quote-form-card {
+        padding: 24px 18px;
+      }
+
+      .quote-fields {
+        grid-template-columns: 1fr;
+        gap: 17px;
+      }
+
+      .quote-field.full-width {
+        grid-column: auto;
+      }
+
+      .quote-sidebar {
+        display: flex;
+      }
+
+      .quote-bottom-panel {
+        padding: 29px 22px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .quote-bottom-button {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .quote-submit-button,
+      .quote-bottom-button {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- =========================================
+       TOP BAR
+  ========================================= -->
+
+  <div class="topbar">
+    <div class="wrap topbar-inner">
+      <p>Professional care. Cleaner spaces. Better protection.</p>
+
+      <div class="topbar-contact">
+        <a href="tel:+254738038788">Call: +254 738 038 788</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================
+       HEADER / NAVIGATION
+  ========================================= -->
+
+  <header class="site-header">
+    <div class="wrap nav-shell">
+
+      <a href="index.html" class="brand" aria-label="CosmoPests homepage">
+        <span class="brand-name">CosmoPests</span>
+        <span class="brand-tagline">(K) LTD</span>
+      </a>
+
+      <button
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation"
+        aria-expanded="false"
+        aria-controls="primary-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Services</a>
+        <a href="industries.html">Industries</a>
+        <a href="contact.html">Contact</a>
+        <a href="request-quote.html" class="nav-cta" aria-current="page">Request a Quote</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- =========================================
+         HERO
+    ========================================= -->
+
+    <section class="quote-hero">
+      <div class="wrap quote-hero-content">
+
+        <div class="quote-breadcrumb">
+          <a href="index.html">Home</a>
+          <span>/</span>
+          <span>Request a Quotation</span>
+        </div>
+
+        <h1>Let's Talk About Your Service Needs.</h1>
+
+        <p>
+          Tell us a little about your property and the service you need.
+          Share your requirements and we'll have the information needed
+          to discuss the next steps with you.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- =========================================
+         QUOTATION FORM
+    ========================================= -->
+
+    <section class="quote-page">
+      <div class="wrap">
+
+        <div class="quote-layout">
+
+          <!-- MAIN FORM -->
+
+          <div class="quote-form-card">
+
+            <div class="quote-form-heading">
+              <span class="quote-eyebrow">Service enquiry</span>
+
+              <h2>Request Your Quotation</h2>
+
+              <p>
+                Complete the details below so we can better understand
+                your requirements. Fields marked with an asterisk are
+                required.
+              </p>
+            </div>
+
+            <form id="request-quote-form">
+
+              <!-- SECTION 1 -->
+
+              <div class="quote-section">
+
+                <div class="quote-section-title">
+                  <span class="quote-section-number">01</span>
+                  <div>
+                    <h3>Your Contact Information</h3>
+                    <p>How can we reach you?</p>
+                  </div>
+                </div>
+
+                <div class="quote-fields">
+
+                  <div class="quote-field">
+                    <label for="quote-name">Full Name *</label>
+                    <input
+                      type="text"
+                      id="quote-name"
+                      name="name"
+                      placeholder="Enter your full name"
+                      autocomplete="name"
+                      required
+                    >
+                  </div>
+
+                  <div class="quote-field">
+                    <label for="quote-phone">Phone Number *</label>
+                    <input
+                      type="tel"
+                      id="quote-phone"
+                      name="phone"
+                      placeholder="e.g. 07XX XXX XXX"
+                      autocomplete="tel"
+                      required
+                    >
+                  </div>
+
+                  <div class="quote-field">
+                    <label for="quote-email">
+                      Email Address <span>(Optional)</span>
+                    </label>
+                    <input
+                      type="email"
+                      id="quote-email"
+                      name="email"
+                      placeholder="you@example.com"
+                      autocomplete="email"
+                    >
+                  </div>
+
+                  <div class="quote-field">
+                    <label for="quote-contact-method">Preferred Contact Method</label>
+                    <select id="quote-contact-method" name="contact_method">
+                      <option value="WhatsApp">WhatsApp</option>
+                      <option value="Phone call">Phone call</option>
+                      <option value="Email">Email</option>
+                      <option value="No preference">No preference</option>
+                    </select>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- SECTION 2 -->
+
+              <div class="quote-section">
+
+                <div class="quote-section-title">
+                  <span class="quote-section-number">02</span>
+                  <div>
+                    <h3>Service Requirements</h3>
+                    <p>Tell us what kind of assistance you need.</p>
+                  </div>
+                </div>
+
+                <div class="quote-fields">
+
+                  <div class="quote-field">
+                    <label for="quote-service">Service Required *</label>
+
+                    <select id="quote-service" name="service" required>
+                      <option value="">Select a service</option>
+                      <option value="Pest Control and Management">Pest Control and Management</option>
+                      <option value="Fumigation">Fumigation</option>
+                      <option value="Disinfection">Disinfection</option>
+                      <option value="Cleaning Services">Cleaning Services</option>
+                      <option value="Multiple Services">Multiple Services</option>
+                      <option value="Not Sure - Need Guidance">Not Sure - Need Guidance</option>
+                    </select>
+                  </div>
+
+                  <div class="quote-field">
+                    <label for="quote-property">Property Type *</label>
+
+                    <select id="quote-property" name="property" required>
+                      <option value="">Select property type</option>
+                      <option value="Residential Home">Residential Home</option>
+                      <option value="Apartment">Apartment</option>
+                      <option value="Office">Office</option>
+                      <option value="Hotel or Accommodation">Hotel or Accommodation</option>
+                      <option value="Restaurant or Food Premises">Restaurant or Food Premises</option>
+                      <option value="Warehouse or Storage Facility">Warehouse or Storage Facility</option>
+                      <option value="Retail Shop">Retail Shop</option>
+                      <option value="Commercial Building">Commercial Building</option>
+                      <option value="Other">Other</option>
+                    </select>
+                  </div>
+
+                  <div class="quote-field">
+                    <label for="quote-location">Property Location *</label>
+                    <input
+                      type="text"
+                      id="quote-location"
+                      name="location"
+                      placeholder="Town, estate or area"
+                      autocomplete="address-level2"
+                      required
+                    >
+                    <small>
+                      Provide the general location of the property.
+                    </small>
+                  </div>
+
+                  <div class="quote-field">
+                    <label for="quote-size">Approximate Property Size</label>
+                    <input
+                      type="text"
+                      id="quote-size"
+                      name="size"
+                      placeholder="e.g. 3-bedroom house or 500 m²"
+                    >
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- SECTION 3 -->
+
+              <div class="quote-section">
+
+                <div class="quote-section-title">
+                  <span class="quote-section-number">03</span>
+                  <div>
+                    <h3>Additional Details</h3>
+                    <p>Help us understand the situation better.</p>
+                  </div>
+                </div>
+
+                <div class="quote-fields">
+
+                  <div class="quote-field">
+                    <label for="quote-pest">Pest or Service Concern</label>
+
+                    <select id="quote-pest" name="concern">
+                      <option value="Not specified">Select if applicable</option>
+                      <option value="Cockroaches">Cockroaches</option>
+                      <option value="Rats or Mice">Rats or Mice</option>
+                      <option value="Termites">Termites</option>
+                      <option value="Bed Bugs">Bed Bugs</option>
+                      <option value="Mosquitoes">Mosquitoes</option>
+                      <option value="Ants">Ants</option>
+                      <option value="Other Pest Concern">Other Pest Concern</option>
+                      <option value="General Cleaning">General Cleaning</option>
+                      <option value="Disinfection Requirements">Disinfection Requirements</option>
+                      <option value="Not Applicable">Not Applicable</option>
+                    </select>
+                  </div>
+
+                  <div class="quote-field">
+                    <label for="quote-date">
+                      Preferred Service Date
+                      <span>(Optional)</span>
+                    </label>
+
+                    <input
+                      type="date"
+                      id="quote-date"
+                      name="preferred_date"
+                    >
+
+                    <small>
+                      This is a preferred date, not a confirmed appointment.
+                    </small>
+                  </div>
+
+                  <div class="quote-field full-width">
+                    <label for="quote-message">Describe Your Requirements</label>
+
+                    <textarea
+                      id="quote-message"
+                      name="message"
+                      placeholder="Tell us about the issue, affected areas, number of rooms, specific requirements or any other useful information..."
+                    ></textarea>
+                  </div>
+
+                </div>
+              </div>
+
+              <!-- SUBMIT -->
+
+              <div class="quote-submit-area">
+
+                <button type="submit" class="quote-submit-button">
+                  Prepare My Quotation Request
+                  <span>↗</span>
+                </button>
+
+                <p class="quote-privacy-note">
+                  Your enquiry will be prepared in WhatsApp. You can review
+                  the information before choosing to send it.
+                </p>
+
+                <div
+                  class="quote-feedback"
+                  id="quote-form-feedback"
+                  role="status"
+                  aria-live="polite"
+                ></div>
+
+              </div>
+
+            </form>
+
+          </div>
+
+          <!-- SIDEBAR -->
+
+          <aside class="quote-sidebar">
+
+            <div class="quote-info-card">
+
+              <h3>Need to Speak to Us?</h3>
+
+              <p>
+                If you would rather discuss your requirements directly,
+                you can reach out through the contact options below.
+              </p>
+
+              <div class="quote-contact-list">
+
+                <div class="quote-contact-item">
+                  <div class="quote-contact-icon">☎</div>
+                  <div>
+                    <strong>Call Us</strong>
+                    <a href="tel:+254738038788">+254 738 038 788</a>
+                  </div>
+                </div>
+
+                <div class="quote-contact-item">
+                  <div class="quote-contact-icon">✉</div>
+                  <div>
+                    <strong>Email Enquiries</strong>
+                    <a href="contact.html">Visit our contact page</a>
+                  </div>
+                </div>
+
+                <div class="quote-contact-item">
+                  <div class="quote-contact-icon">⌖</div>
+                  <div>
+                    <strong>Service Locations</strong>
+                    <span style="color:var(--muted);font-size:.82rem;">
+                      Share your property location in your enquiry.
+                    </span>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
+            <div class="quote-process-card">
+
+              <h3>What Happens Next?</h3>
+
+              <div class="quote-process-step">
+                <span>1</span>
+                <div>
+                  <strong>Share Your Requirements</strong>
+                  <p>Provide the details of your property and the service you need.</p>
+                </div>
+              </div>
+
+              <div class="quote-process-step">
+                <span>2</span>
+                <div>
+                  <strong>Review Your Enquiry</strong>
+                  <p>Your information will be prepared in WhatsApp for you to review and send.</p>
+                </div>
+              </div>
+
+              <div class="quote-process-step">
+                <span>3</span>
+                <div>
+                  <strong>Discuss the Next Steps</strong>
+                  <p>Use the conversation to discuss your requirements, quotation and possible arrangements.</p>
+                </div>
+              </div>
+
+            </div>
+
+            <div class="quote-whatsapp-card">
+
+              <h3>Prefer WhatsApp?</h3>
+
+              <p>
+                You can contact us directly if you have a question
+                or would like to start a conversation.
+              </p>
+
+              <a
+                href="https://wa.me/254738038788"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="quote-whatsapp-link"
+              >
+                Chat on WhatsApp <span>↗</span>
+              </a>
+
+            </div>
+
+          </aside>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =========================================
+         BOTTOM CTA
+    ========================================= -->
+
+    <section class="quote-bottom-cta">
+      <div class="wrap">
+
+        <div class="quote-bottom-panel">
+
+          <div>
+            <h2>Have More Questions?</h2>
+
+            <p>
+              Explore our services or get in touch to discuss
+              your property's requirements.
+            </p>
+          </div>
+
+          <a href="contact.html" class="quote-bottom-button">
+            Contact Our Team <span>↗</span>
+          </a>
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================
+       FOOTER
+  ========================================= -->
+
+  <footer class="footer">
+
+    <div class="wrap footer-main">
+
+      <div class="footer-brand">
+        <a href="index.html" class="brand">
+          <span class="brand-name">CosmoPests</span>
+          <span class="brand-tagline">(K) LTD</span>
+        </a>
+
+        <p>
+          Professional care. Cleaner spaces. Better protection.
+          Explore pest management, fumigation, disinfection
+          and cleaning service enquiries.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Quick Links</h3>
+        <a href="index.html">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="services.html">Our Services</a>
+        <a href="industries.html">Industries</a>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>Our Services</h3>
+        <a href="services.html">Pest Control</a>
+        <a href="services.html">Fumigation</a>
+        <a href="services.html">Disinfection</a>
+        <a href="services.html">Cleaning</a>
+        <a href="request-quote.html">Request a Quote</a>
+      </div>
+
+      <div class="footer-links">
+        <h3>Get in Touch</h3>
+        <a href="tel:+254738038788">+254 738 038 788</a>
+        <a href="https://wa.me/254738038788" target="_blank" rel="noopener noreferrer">WhatsApp Us</a>
+        <a href="contact.html">Contact Page</a>
+      </div>
+
+    </div>
+
+    <div class="wrap footer-bottom">
+      <p>
+        &copy; <span id="current-year"></span> CosmoPests (K) Ltd.
+        All rights reserved.
+      </p>
+
+      <p>Website demonstration concept.</p>
+    </div>
+
+  </footer>
+
+  <!-- =========================================
+       FLOATING SERVICE CTA
+  ========================================= -->
+
+  <div class="floating-service-cta" id="floating-service-cta">
+
+    <div class="floating-service-inner">
+
+      <div class="floating-service-icon">
+        <span>✳</span>
+      </div>
+
+      <div class="floating-service-copy">
+        <strong>Need help with your space?</strong>
+        <span>Let's discuss the right service for you.</span>
+      </div>
+
+      <a href="request-quote.html" class="floating-service-button">
+        Request a service <span>↗</span>
+      </a>
+
+      <button
+        class="floating-service-close"
+        type="button"
+        aria-label="Dismiss service request prompt"
+        id="floating-service-close"
+      >
+        &times;
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- =========================================
+       SCRIPTS
+  ========================================= -->
+
+  <script src="script.js" defer></script>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      const form = document.querySelector("#request-quote-form");
+      const feedback = document.querySelector("#quote-form-feedback");
+
+      const serviceField = document.querySelector("#quote-service");
+      const propertyField = document.querySelector("#quote-property");
+      const dateField = document.querySelector("#quote-date");
+
+      /*
+        Read service and property selections from URL parameters.
+        This allows links from the services and industries pages
+        to preselect the relevant fields.
+      */
+
+      const params = new URLSearchParams(window.location.search);
+
+      const serviceOptions = {
+        "pest-control": "Pest Control and Management",
+        "fumigation": "Fumigation",
+        "disinfection": "Disinfection",
+        "cleaning": "Cleaning Services",
+        "multiple": "Multiple Services"
+      };
+
+      const propertyOptions = {
+        "residential": "Residential Home",
+        "apartment": "Apartment",
+        "office": "Office",
+        "hotel": "Hotel or Accommodation",
+        "restaurant": "Restaurant or Food Premises",
+        "warehouse": "Warehouse or Storage Facility",
+        "commercial": "Commercial Building",
+        "retail": "Retail Shop"
+      };
+
+      const requestedService = params.get("service");
+      const requestedProperty = params.get("environment");
+
+      if (requestedService && serviceOptions[requestedService]) {
+        serviceField.value = serviceOptions[requestedService];
+      }
+
+      if (requestedProperty && propertyOptions[requestedProperty]) {
+        propertyField.value = propertyOptions[requestedProperty];
+      }
+
+      /*
+        Do not allow a preferred date earlier than today.
+      */
+
+      const today = new Date();
+      const localToday = [
+        today.getFullYear(),
+        String(today.getMonth() + 1).padStart(2, "0"),
+        String(today.getDate()).padStart(2, "0")
+      ].join("-");
+
+      dateField.min = localToday;
+
+      /*
+        Prepare the enquiry for WhatsApp.
+        The visitor must review and send the message manually.
+      */
+
+      form.addEventListener("submit", (event) => {
+
+        event.preventDefault();
+
+        if (!form.reportValidity()) {
+          return;
+        }
+
+        const fields = new FormData(form);
+
+        const name = fields.get("name");
+        const phone = fields.get("phone");
+        const email = fields.get("email") || "Not provided";
+        const contactMethod = fields.get("contact_method");
+        const service = fields.get("service");
+        const property = fields.get("property");
+        const location = fields.get("location");
+        const size = fields.get("size") || "Not specified";
+        const concern = fields.get("concern");
+        const preferredDate = fields.get("preferred_date") || "Flexible / Not specified";
+        const message = fields.get("message") || "No additional details provided.";
+
+        const enquiry = [
+          "HELLO COSMOPESTS (K) LTD",
+          "",
+          "I would like to request a service quotation.",
+          "",
+          "CUSTOMER INFORMATION",
+          "--------------------",
+          `Name: ${name}`,
+          `Phone: ${phone}`,
+          `Email: ${email}`,
+          `Preferred contact method: ${contactMethod}`,
+          "",
+          "SERVICE REQUIREMENTS",
+          "--------------------",
+          `Service required: ${service}`,
+          `Property type: ${property}`,
+          `Property location: ${location}`,
+          `Approximate property size: ${size}`,
+          `Pest / service concern: ${concern}`,
+          `Preferred service date: ${preferredDate}`,
+          "",
+          "ADDITIONAL DETAILS",
+          "--------------------",
+          message,
+          "",
+          "Please let me know the next steps and quotation information.",
+          "",
+          "Thank you."
+        ].join("\n");
+
+        const whatsappURL =
+          "https://wa.me/254738038788?text=" +
+          encodeURIComponent(enquiry);
+
+        feedback.textContent =
+          "Your enquiry is ready. WhatsApp will open in a new tab so you can review the details and send your request.";
+
+        feedback.classList.add("is-visible");
+
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
